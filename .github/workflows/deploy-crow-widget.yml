@@ -1,0 +1,30 @@
+name: Deploy Crow Activity Widget
+
+on:
+  push:
+    branches: [master, main]
+    paths:
+      - "crow-activity-widget/**"
+      - ".github/workflows/deploy-crow-widget.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Publish to BenKelsey/crow-activity-widget
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          personal_token: ${{ secrets.CROW_WIDGET_DEPLOY_TOKEN }}
+          external_repository: BenKelsey/crow-activity-widget
+          publish_branch: main
+          publish_dir: ./crow-activity-widget
+          user_name: github-actions[bot]
+          user_email: github-actions[bot]@users.noreply.github.com
+          commit_message: "Deploy widget from ${{ github.repository }}@${{ github.sha }}"
